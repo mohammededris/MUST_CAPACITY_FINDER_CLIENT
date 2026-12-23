@@ -61,3 +61,92 @@ select {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
+
+/* Shared skeleton shimmer utility */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  display: block;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    rgba(13, 25, 43, 0.06) 25%,
+    rgba(13, 25, 43, 0.12) 50%,
+    rgba(13, 25, 43, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-pill {
+  border-radius: 999px;
+}
+
+/* Full-page auth/route loading skeleton */
+.route-skeleton-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 90% 4%, rgba(40, 180, 245, 0.11), transparent 36%),
+    var(--page);
+}
+
+.route-skeleton-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1160px, calc(100% - 48px));
+  height: 72px;
+  margin: 0 auto;
+}
+
+.route-skeleton-shell {
+  width: min(920px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(36px, 5vw, 60px) 0 80px;
+  display: grid;
+  gap: 28px;
+}
+
+.route-skeleton-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.route-skeleton-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 16px;
+}
+
+.route-skeleton-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 780px) {
+  .route-skeleton-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .route-skeleton-nav,
+  .route-skeleton-shell {
+    width: calc(100% - 32px);
+  }
+}

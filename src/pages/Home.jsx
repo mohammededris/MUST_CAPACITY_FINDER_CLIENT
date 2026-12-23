@@ -81,23 +81,25 @@ function SearchableSelect({
   placeholder,
   onChange,
   disabled,
+  isLoading = false,
 }) {
   const listId = `${id}-options`;
 
   return (
     <>
       <input
-        className="search-select"
+        className={`search-select ${isLoading ? "is-skeleton" : ""}`}
         type="search"
         id={id}
         name={name}
         list={listId}
         value={value}
         onChange={onChange}
-        placeholder={placeholder}
+        placeholder={isLoading ? "Loading..." : placeholder}
         autoComplete="off"
         required
         disabled={disabled}
+        aria-busy={isLoading}
       />
       <datalist id={listId}>
         {options.map((option) => (
@@ -125,7 +127,9 @@ export default function Home() {
   const [submitError, setSubmitError] = useState(null);
   const [refreshError, setRefreshError] = useState(null);
   const [courseData, setCourseData] = useState(null);
+  const [isLoadingCourses, setIsLoadingCourses] = useState(true);
   const [toggledId, setToggledId] = useState(null);
+  const [togglingId, setTogglingId] = useState(null);
   const [showSharePopup, setShowSharePopup] = useState(false);
   const [phoneCountry, setPhoneCountry] = useState("EG");
   const [subjects, setSubjects] = useState([]);
@@ -133,7 +137,12 @@ export default function Home() {
   const [crns, setCrns] = useState([]);
   const [editCourseNumbers, setEditCourseNumbers] = useState([]);
   const [editCrns, setEditCrns] = useState([]);
-  const [isLoadingSearchOptions, setIsLoadingSearchOptions] = useState(false);
+  const [isLoadingSubjects, setIsLoadingSubjects] = useState(false);
+  const [isLoadingCourseNumbers, setIsLoadingCourseNumbers] = useState(false);
+  const [isLoadingCrns, setIsLoadingCrns] = useState(false);
+  const [isLoadingEditCourseNumbers, setIsLoadingEditCourseNumbers] =
+    useState(false);
+  const [isLoadingEditCrns, setIsLoadingEditCrns] = useState(false);
   const [searchOptionsError, setSearchOptionsError] = useState(null);
 
   const [formData, setFormData] = useState({
@@ -195,6 +204,9 @@ export default function Home() {
   }, [getToken, user?.id]);
 
   const toggleAlert = async (id, isCurrentlyStopped) => {
+    if (togglingId === id) return;
+    setTogglingId(id);
+
     try {
       const response = await fetch(
         `${import.meta.env.VITE_API_URL}/api/v1/courses/${isCurrentlyStopped ? "start" : "stop"}/${id}`,
@@ -216,6 +228,8 @@ export default function Home() {
       setToggledId(id);
     } catch (error) {
       console.error("Error toggling alert:", error);
+    } finally {
+      setTogglingId(null);
     }
   };
 
@@ -432,6 +446,10 @@ export default function Home() {
         setRefreshError("Unable to refresh your course requests.");
       }
       return false;
+    } finally {
+      if (requestId === refreshRequestRef.current) {
+        setIsLoadingCourses(false);
+      }
     }
   }, [getToken]);
 
@@ -542,7 +560,7 @@ export default function Home() {
         return;
       }
 
-      setIsLoadingSearchOptions(true);
+      setIsLoadingSubjects(true);
       setSearchOptionsError(null);
 
       try {
@@ -571,7 +589,7 @@ export default function Home() {
         }
       } finally {
         if (!isCancelled) {
-          setIsLoadingSearchOptions(false);
+          setIsLoadingSubjects(false);
         }
       }
     };
@@ -599,7 +617,7 @@ export default function Home() {
         return;
       }
 
-      setIsLoadingSearchOptions(true);
+      setIsLoadingCourseNumbers(true);
       setSearchOptionsError(null);
 
       try {
@@ -631,7 +649,7 @@ export default function Home() {
         }
       } finally {
         if (!isCancelled) {
-          setIsLoadingSearchOptions(false);
+          setIsLoadingCourseNumbers(false);
         }
       }
     };
@@ -664,7 +682,7 @@ export default function Home() {
         return;
       }
 
-      setIsLoadingSearchOptions(true);
+      setIsLoadingCrns(true);
       setSearchOptionsError(null);
 
       try {
@@ -697,7 +715,7 @@ export default function Home() {
         }
       } finally {
         if (!isCancelled) {
-          setIsLoadingSearchOptions(false);
+          setIsLoadingCrns(false);
         }
       }
     };
@@ -733,6 +751,8 @@ export default function Home() {
         return;
       }
 
+      setIsLoadingEditCourseNumbers(true);
+
       try {
         const params = new URLSearchParams({
           searchSubject: editForm.subject,
@@ -757,6 +777,10 @@ export default function Home() {
       } catch (error) {
         if (!isCancelled && error.name !== "AbortError") {
           setSearchOptionsError(error.message);
+        }
+      } finally {
+        if (!isCancelled) {
+          setIsLoadingEditCourseNumbers(false);
         }
       }
     };
@@ -790,6 +814,8 @@ export default function Home() {
         return;
       }
 
+      setIsLoadingEditCrns(true);
+
       try {
         const params = new URLSearchParams({
           searchSubject: editForm.subject,
@@ -815,6 +841,10 @@ export default function Home() {
       } catch (error) {
         if (!isCancelled && error.name !== "AbortError") {
           setSearchOptionsError(error.message);
+        }
+      } finally {
+        if (!isCancelled) {
+          setIsLoadingEditCrns(false);
         }
       }
     };
@@ -888,16 +918,24 @@ export default function Home() {
           </div>
 
           <div className="home-quota-bar">
-            <div className="quota-pill">
+            {isLoadingCourses ? (
               <span
-                className={`quota-dot ${limitReached ? "is-full" : ""}`}
-                aria-hidden="true"
+                className="skeleton skeleton-pill"
+                style={{ width: 138, height: 36 }}
+                aria-label="Loading alert quota"
               />
-              <span>
-                <strong>{alertCount}</strong> / {alertLimit} alert
-                {alertLimit === 1 ? "" : "s"} used
-              </span>
-            </div>
+            ) : (
+              <div className="quota-pill">
+                <span
+                  className={`quota-dot ${limitReached ? "is-full" : ""}`}
+                  aria-hidden="true"
+                />
+                <span>
+                  <strong>{alertCount}</strong> / {alertLimit} alert
+                  {alertLimit === 1 ? "" : "s"} used
+                </span>
+              </div>
+            )}
             <a
               className="quota-upgrade-link"
               href="https://wa.me/201145889968?text=Hi%2C%20I%20would%20like%20to%20increase%20my%20alert%20limit."
@@ -917,9 +955,17 @@ export default function Home() {
                 <p className="panel-kicker">Your activity</p>
                 <h2 className="panel-title">Active alerts</h2>
               </div>
-              <span className="course-count">
-                {alertCount} {alertCount === 1 ? "request" : "requests"}
-              </span>
+              {isLoadingCourses ? (
+                <span
+                  className="skeleton skeleton-pill"
+                  style={{ width: 82, height: 26 }}
+                  aria-hidden="true"
+                />
+              ) : (
+                <span className="course-count">
+                  {alertCount} {alertCount === 1 ? "request" : "requests"}
+                </span>
+              )}
             </div>
 
             {refreshError && (
@@ -928,7 +974,44 @@ export default function Home() {
               </p>
             )}
 
-            {notifications.length ? (
+            {isLoadingCourses ? (
+              <div
+                className="course-list"
+                aria-busy="true"
+                aria-label="Loading active alerts"
+              >
+                {[0, 1].map((item) => (
+                  <div className="alert-skeleton-card" key={item}>
+                    <div className="alert-skeleton-identity">
+                      <div className="alert-skeleton-headline">
+                        <span
+                          className="skeleton"
+                          style={{ width: 124, height: 24 }}
+                        />
+                        <span
+                          className="skeleton skeleton-pill"
+                          style={{ width: 82, height: 22 }}
+                        />
+                      </div>
+                      <span
+                        className="skeleton"
+                        style={{ width: 220, height: 15 }}
+                      />
+                    </div>
+                    <div className="alert-skeleton-actions">
+                      <span
+                        className="skeleton skeleton-pill"
+                        style={{ width: 64, height: 38 }}
+                      />
+                      <span
+                        className="skeleton skeleton-pill"
+                        style={{ width: 100, height: 38 }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : notifications.length ? (
               <div className="course-list">
                 {notifications.map((notification, index) => (
                   <article
@@ -946,6 +1029,7 @@ export default function Home() {
                               options={subjects}
                               placeholder="Search subjects"
                               onChange={handleEditSubjectChange}
+                              isLoading={isLoadingSubjects}
                             />
                           </label>
 
@@ -961,7 +1045,10 @@ export default function Home() {
                                   : "Select subject first"
                               }
                               onChange={handleEditCourseNumberChange}
-                              disabled={!editForm.subject}
+                              disabled={
+                                !editForm.subject || isLoadingEditCourseNumbers
+                              }
+                              isLoading={isLoadingEditCourseNumbers}
                             />
                           </label>
 
@@ -978,7 +1065,8 @@ export default function Home() {
                                   : "Select course first"
                               }
                               onChange={handleEditChange}
-                              disabled={!editForm.courseCode}
+                              disabled={!editForm.courseCode || isLoadingEditCrns}
+                              isLoading={isLoadingEditCrns}
                             />
                           </label>
                         </div>
@@ -1066,7 +1154,9 @@ export default function Home() {
                             className="action-btn is-subtle"
                             type="button"
                             onClick={() => startEditing(notification)}
-                            disabled={isSubmitting}
+                            disabled={
+                              isSubmitting || togglingId === notification._id
+                            }
                           >
                             Edit
                           </button>
@@ -1080,11 +1170,23 @@ export default function Home() {
                                 notification.stopAlert,
                               )
                             }
-                            disabled={isSubmitting}
+                            disabled={
+                              isSubmitting || togglingId === notification._id
+                            }
+                            aria-busy={togglingId === notification._id}
                           >
-                            {notification.stopAlert
-                              ? "Start Alert"
-                              : "Stop Alert"}
+                            {togglingId === notification._id ? (
+                              <span className="button-loading">
+                                <span className="spinner spinner-dark" />
+                                {notification.stopAlert
+                                  ? "Starting..."
+                                  : "Stopping..."}
+                              </span>
+                            ) : notification.stopAlert ? (
+                              "Start Alert"
+                            ) : (
+                              "Stop Alert"
+                            )}
                           </button>
                         </div>
 
@@ -1164,8 +1266,9 @@ export default function Home() {
                     onChange={handleSubjectChange}
                     disabled={
                       isSubmitting ||
-                      (subjects.length === 0 && isLoadingSearchOptions)
+                      (subjects.length === 0 && isLoadingSubjects)
                     }
+                    isLoading={subjects.length === 0 && isLoadingSubjects}
                   />
                 </div>
 
@@ -1179,7 +1282,12 @@ export default function Home() {
                       formData.subject ? "e.g. 00" : "Select subject first"
                     }
                     onChange={handleCourseNumberChange}
-                    disabled={isSubmitting || !formData.subject}
+                    disabled={
+                      isSubmitting ||
+                      !formData.subject ||
+                      isLoadingCourseNumbers
+                    }
+                    isLoading={isLoadingCourseNumbers}
                   />
                 </div>
 
@@ -1193,7 +1301,10 @@ export default function Home() {
                       formData.courseCode ? "e.g. 4547" : "Select course first"
                     }
                     onChange={handleChange}
-                    disabled={isSubmitting || !formData.courseCode}
+                    disabled={
+                      isSubmitting || !formData.courseCode || isLoadingCrns
+                    }
+                    isLoading={isLoadingCrns}
                   />
                 </div>
               </div>
