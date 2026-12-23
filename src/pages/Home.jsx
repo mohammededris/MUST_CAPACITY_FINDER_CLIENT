@@ -120,6 +120,7 @@ export default function Home() {
 
   const [showSuccess, setShowSuccess] = useState(false);
   const [showServiceNotice, setShowServiceNotice] = useState(true);
+  const [showGuide, setShowGuide] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
   const [refreshError, setRefreshError] = useState(null);
@@ -877,143 +878,392 @@ export default function Home() {
       )} */}
 
       <div className="home-shell">
-        <section className="home-hero">
-          <div>
+        <header className="home-hero">
+          <div className="home-hero-copy">
             <h1 className="home-title">Hello, {user.fullName}.</h1>
             <p className="home-subtitle">
-              Register a course and keep track of your submitted capacity
-              requests in one place.
+              Track open seats and get instant WhatsApp alerts the moment a spot
+              opens.
             </p>
           </div>
-        </section>
 
-        <div className="home-layout">
-          <section className="home-panel registration-panel">
-            <figure className="registration-guide">
-              <img
-                src="/guide.png"
-                alt="Example showing where to find the subject, course code, and CRN"
+          <div className="home-quota-bar">
+            <div className="quota-pill">
+              <span
+                className={`quota-dot ${limitReached ? "is-full" : ""}`}
+                aria-hidden="true"
               />
-              <figcaption>
-                Match these three values with your course listing before you
-                submit.
-              </figcaption>
-            </figure>
-            <p className="panel-kicker">New request</p>
-            <h2 className="panel-title">Register a course</h2>
-            <p className="panel-description">
-              Add the course details below to submit a capacity request.
-            </p>
+              <span>
+                <strong>{alertCount}</strong> / {alertLimit} alert
+                {alertLimit === 1 ? "" : "s"} used
+              </span>
+            </div>
+            <a
+              className="quota-upgrade-link"
+              href="https://wa.me/201145889968?text=Hi%2C%20I%20would%20like%20to%20increase%20my%20alert%20limit."
+              target="_blank"
+              rel="noreferrer"
+            >
+              Increase limit
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </header>
+
+        <div className="home-workspace">
+          <section ref={activityRef} className="home-section alerts-section">
+            <div className="section-header">
+              <div className="section-heading-group">
+                <p className="panel-kicker">Your activity</p>
+                <h2 className="panel-title">Active alerts</h2>
+              </div>
+              <span className="course-count">
+                {alertCount} {alertCount === 1 ? "request" : "requests"}
+              </span>
+            </div>
+
+            {refreshError && (
+              <p className="inline-banner is-error" role="alert">
+                {refreshError}
+              </p>
+            )}
+
+            {notifications.length ? (
+              <div className="course-list">
+                {notifications.map((notification, index) => (
+                  <article
+                    className={`course-card ${notification.stopAlert ? "is-paused" : ""}`}
+                    key={notification._id ?? index}
+                  >
+                    {editingId === notification._id ? (
+                      <div className="edit-form">
+                        <div className="composer-course-grid">
+                          <label className="form-field">
+                            <span>Subject</span>
+                            <SearchableSelect
+                              id={`edit-subject-${notification._id}`}
+                              value={editForm.subject}
+                              options={subjects}
+                              placeholder="Search subjects"
+                              onChange={handleEditSubjectChange}
+                            />
+                          </label>
+
+                          <label className="form-field">
+                            <span>Course code</span>
+                            <SearchableSelect
+                              id={`edit-courseCode-${notification._id}`}
+                              value={editForm.courseCode}
+                              options={editCourseNumbers}
+                              placeholder={
+                                editForm.subject
+                                  ? "Search course codes"
+                                  : "Select subject first"
+                              }
+                              onChange={handleEditCourseNumberChange}
+                              disabled={!editForm.subject}
+                            />
+                          </label>
+
+                          <label className="form-field">
+                            <span>CRN</span>
+                            <SearchableSelect
+                              id={`edit-crn-${notification._id}`}
+                              name="crn"
+                              value={editForm.crn}
+                              options={editCrns}
+                              placeholder={
+                                editForm.courseCode
+                                  ? "Search CRNs"
+                                  : "Select course first"
+                              }
+                              onChange={handleEditChange}
+                              disabled={!editForm.courseCode}
+                            />
+                          </label>
+                        </div>
+
+                        <div className="edit-bottom-row">
+                          <label className="form-field edit-phone-field">
+                            <span>WhatsApp number</span>
+                            <div className="phone-input-row">
+                              <select
+                                className="country-select"
+                                aria-label="Phone country"
+                                value={editPhoneCountry}
+                                onChange={(event) =>
+                                  setEditPhoneCountry(event.target.value)
+                                }
+                              >
+                                {countries.map((country) => (
+                                  <option key={country.code} value={country.code}>
+                                    {country.name} (+{country.callingCode})
+                                  </option>
+                                ))}
+                              </select>
+                              <input
+                                type="tel"
+                                inputMode="tel"
+                                name="whatsAppNumber"
+                                value={editForm.whatsAppNumber}
+                                onChange={handleEditChange}
+                                required
+                              />
+                            </div>
+                          </label>
+
+                          <div className="edit-actions">
+                            <button
+                              className="edit-course-button"
+                              type="button"
+                              onClick={() => saveEdit(notification._id)}
+                            >
+                              Save changes
+                            </button>
+
+                            <button
+                              className="toggle-alert-button"
+                              type="button"
+                              onClick={() => setEditingId(null)}
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        </div>
+
+                        {editError && <p className="form-error">{editError}</p>}
+                      </div>
+                    ) : (
+                      <div className="course-row">
+                        <div className="course-identity">
+                          <div className="course-headline">
+                            <span className="course-title">
+                              {notification.subject} {notification.courseCode}
+                            </span>
+                            <span
+                              className={`status-badge ${notification.stopAlert ? "is-paused" : "is-active"}`}
+                            >
+                              <span className="status-dot" aria-hidden="true" />
+                              {notification.stopAlert ? "Paused" : "Monitoring"}
+                            </span>
+                          </div>
+                          <div className="course-meta">
+                            <span>
+                              CRN <strong>{notification.crn}</strong>
+                            </span>
+                            <span className="meta-sep" aria-hidden="true">
+                              ·
+                            </span>
+                            <span>
+                              WhatsApp{" "}
+                              <strong>{notification.whatsAppNumber}</strong>
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="course-actions">
+                          <button
+                            className="action-btn is-subtle"
+                            type="button"
+                            onClick={() => startEditing(notification)}
+                            disabled={isSubmitting}
+                          >
+                            Edit
+                          </button>
+
+                          <button
+                            className={`action-btn ${notification.stopAlert ? "is-resume" : "is-pause"}`}
+                            type="button"
+                            onClick={() =>
+                              toggleAlert(
+                                notification._id,
+                                notification.stopAlert,
+                              )
+                            }
+                            disabled={isSubmitting}
+                          >
+                            {notification.stopAlert
+                              ? "Start Alert"
+                              : "Stop Alert"}
+                          </button>
+                        </div>
+
+                        {toggledId === notification._id && (
+                          <p className="course-feedback success-message">
+                            {notification.stopAlert
+                              ? "Alert stopped."
+                              : "Alert started."}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="empty-state">
+                <p className="empty-state-title">No alerts yet</p>
+                <p className="empty-state-text">
+                  Add a course below and we will notify you on WhatsApp the
+                  instant a seat opens.
+                </p>
+              </div>
+            )}
+          </section>
+
+          <section className="home-panel registration-panel">
+            <div className="composer-header">
+              <div>
+                <p className="panel-kicker">New request</p>
+                <h2 className="panel-title">Register a course</h2>
+                <p className="panel-description">
+                  Enter the subject, course code, and CRN exactly as shown on
+                  the MUST portal.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                className={`guide-toggle-btn ${showGuide ? "is-open" : ""}`}
+                onClick={() => setShowGuide((prev) => !prev)}
+                aria-expanded={showGuide}
+                aria-controls="registration-guide-panel"
+              >
+                <span className="guide-toggle-icon" aria-hidden="true">
+                  ?
+                </span>
+                {showGuide ? "Hide guide" : "Where to find these?"}
+              </button>
+            </div>
+
+            {showGuide && (
+              <figure
+                id="registration-guide-panel"
+                className="registration-guide"
+              >
+                <img
+                  src="/guide.png"
+                  alt="Example showing where to find the subject, course code, and CRN"
+                />
+                <figcaption>
+                  Match these three highlighted values from your course search
+                  results before submitting.
+                </figcaption>
+              </figure>
+            )}
 
             <form className="registration-form" onSubmit={handleSubmit}>
-              <div className="form-field">
-                <label htmlFor="subject">Subject</label>
-                <SearchableSelect
-                  id="subject"
-                  value={formData.subject}
-                  options={subjects}
-                  placeholder="Search subjects"
-                  onChange={handleSubjectChange}
-                  disabled={
-                    isSubmitting ||
-                    (subjects.length === 0 && isLoadingSearchOptions)
-                  }
-                />
-              </div>
+              <div className="composer-course-grid">
+                <div className="form-field">
+                  <label htmlFor="subject">Subject</label>
+                  <SearchableSelect
+                    id="subject"
+                    value={formData.subject}
+                    options={subjects}
+                    placeholder="e.g. CSE5"
+                    onChange={handleSubjectChange}
+                    disabled={
+                      isSubmitting ||
+                      (subjects.length === 0 && isLoadingSearchOptions)
+                    }
+                  />
+                </div>
 
-              <div className="form-field">
-                <label htmlFor="courseCode">Course code</label>
-                <SearchableSelect
-                  id="courseCode"
-                  value={formData.courseCode}
-                  options={courseNumbers}
-                  placeholder={
-                    formData.subject
-                      ? "Search course codes"
-                      : "Select a subject first"
-                  }
-                  onChange={handleCourseNumberChange}
-                  disabled={isSubmitting || !formData.subject}
-                />
-              </div>
+                <div className="form-field">
+                  <label htmlFor="courseCode">Course code</label>
+                  <SearchableSelect
+                    id="courseCode"
+                    value={formData.courseCode}
+                    options={courseNumbers}
+                    placeholder={
+                      formData.subject ? "e.g. 00" : "Select subject first"
+                    }
+                    onChange={handleCourseNumberChange}
+                    disabled={isSubmitting || !formData.subject}
+                  />
+                </div>
 
-              <div className="form-field">
-                <label htmlFor="crn">CRN</label>
-                <SearchableSelect
-                  id="crn"
-                  value={formData.crn}
-                  options={crns}
-                  placeholder={
-                    formData.courseCode
-                      ? "Search CRNs"
-                      : "Select a course first"
-                  }
-                  onChange={handleChange}
-                  disabled={isSubmitting || !formData.courseCode}
-                />
-              </div>
-
-              {searchOptionsError && (
-                <p className="form-error">{searchOptionsError}</p>
-              )}
-
-              <div className="form-field">
-                <label htmlFor="whatsAppNumber">WhatsApp number</label>
-                <p className="field-hint">
-                  Select your country, then enter your number without the
-                  country code.
-                </p>
-                <div className="phone-input-row">
-                  <select
-                    className="country-select"
-                    aria-label="Phone country"
-                    value={phoneCountry}
-                    onChange={(event) => setPhoneCountry(event.target.value)}
-                    disabled={isSubmitting}
-                  >
-                    {countries.map((country) => (
-                      <option key={country.code} value={country.code}>
-                        {country.name} (+{country.callingCode})
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    type="tel"
-                    inputMode="tel"
-                    placeholder="01012345678"
-                    id="whatsAppNumber"
-                    name="whatsAppNumber"
-                    value={formData.whatsAppNumber}
+                <div className="form-field">
+                  <label htmlFor="crn">CRN</label>
+                  <SearchableSelect
+                    id="crn"
+                    value={formData.crn}
+                    options={crns}
+                    placeholder={
+                      formData.courseCode ? "e.g. 4547" : "Select course first"
+                    }
                     onChange={handleChange}
-                    required
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || !formData.courseCode}
                   />
                 </div>
               </div>
 
-              {submitError && <p className="form-error">{submitError}</p>}
+              {searchOptionsError && (
+                <p className="inline-banner is-error" role="alert">
+                  {searchOptionsError}
+                </p>
+              )}
 
-              <button
-                className="submit-button"
-                type="submit"
-                disabled={isSubmitting || limitReached}
-              >
-                {isSubmitting ? (
-                  <span className="button-loading">
-                    <span className="spinner" />
-                    Submitting...
-                  </span>
-                ) : limitReached ? (
-                  "Limit reached"
-                ) : (
-                  "Submit request"
-                )}
-              </button>
+              <div className="composer-footer-row">
+                <div className="form-field composer-phone-field">
+                  <label htmlFor="whatsAppNumber">WhatsApp number</label>
+                  <div className="phone-input-row">
+                    <select
+                      className="country-select"
+                      aria-label="Phone country"
+                      value={phoneCountry}
+                      onChange={(event) => setPhoneCountry(event.target.value)}
+                      disabled={isSubmitting}
+                    >
+                      {countries.map((country) => (
+                        <option key={country.code} value={country.code}>
+                          {country.name} (+{country.callingCode})
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      type="tel"
+                      inputMode="tel"
+                      placeholder="01012345678"
+                      id="whatsAppNumber"
+                      name="whatsAppNumber"
+                      value={formData.whatsAppNumber}
+                      onChange={handleChange}
+                      required
+                      disabled={isSubmitting}
+                    />
+                  </div>
+                </div>
+
+                <button
+                  className="submit-button"
+                  type="submit"
+                  disabled={isSubmitting || limitReached}
+                >
+                  {isSubmitting ? (
+                    <span className="button-loading">
+                      <span className="spinner" />
+                      Submitting...
+                    </span>
+                  ) : limitReached ? (
+                    "Limit reached"
+                  ) : (
+                    "Submit request"
+                  )}
+                </button>
+              </div>
+
+              {submitError && (
+                <p className="inline-banner is-error" role="alert">
+                  {submitError}
+                </p>
+              )}
+
               {limitReached && (
-                <p className="form-error">
-                  You've reached your limit of {alertLimit} alert
-                  {alertLimit === 1 ? "" : "s"}. Stop or delete an existing one
-                  to add another.
+                <p className="form-hint-warning">
+                  You&apos;ve reached your limit of {alertLimit} alert
+                  {alertLimit === 1 ? "" : "s"}. Contact us on WhatsApp to
+                  increase your limit.
                 </p>
               )}
 
@@ -1024,229 +1274,46 @@ export default function Home() {
               )}
             </form>
           </section>
-
-          <section ref={activityRef} className="home-panel course-panel">
-            <div className="course-panel-header">
-              <div>
-                <p className="panel-kicker">Your activity</p>
-                <h2 className="panel-title">Course data</h2>
-              </div>
-
-              <span className="course-count">{alertCount} requests</span>
-            </div>
-
-            <div className="alert-limit-notice">
-              <p>Want to increase your alert limit? Contact us on WhatsApp.</p>
-              <a
-                className="whatsapp-button"
-                href="https://wa.me/201145889968?text=Hi%2C%20I%20would%20like%20to%20increase%20my%20alert%20limit."
-                target="_blank"
-                rel="noreferrer"
-              >
-                Chat on WhatsApp
-              </a>
-            </div>
-
-            {refreshError && <p className="form-error">{refreshError}</p>}
-
-            {notifications.length ? (
-              <div className="course-list">
-                {notifications.map((notification, index) => (
-                  <article
-                    className="course-card"
-                    key={notification._id ?? index}
-                  >
-                    {editingId === notification._id ? (
-                      <div className="edit-form">
-                        <label>
-                          Subject
-                          <SearchableSelect
-                            id={`edit-subject-${notification._id}`}
-                            value={editForm.subject}
-                            options={subjects}
-                            placeholder="Search subjects"
-                            onChange={handleEditSubjectChange}
-                          />
-                        </label>
-
-                        <label>
-                          Course code
-                          <SearchableSelect
-                            id={`edit-courseCode-${notification._id}`}
-                            value={editForm.courseCode}
-                            options={editCourseNumbers}
-                            placeholder={
-                              editForm.subject
-                                ? "Search course codes"
-                                : "Select a subject first"
-                            }
-                            onChange={handleEditCourseNumberChange}
-                            disabled={!editForm.subject}
-                          />
-                        </label>
-
-                        <label>
-                          CRN
-                          <SearchableSelect
-                            id={`edit-crn-${notification._id}`}
-                            name="crn"
-                            value={editForm.crn}
-                            options={editCrns}
-                            placeholder={
-                              editForm.courseCode
-                                ? "Search CRNs"
-                                : "Select a course first"
-                            }
-                            onChange={handleEditChange}
-                            disabled={!editForm.courseCode}
-                          />
-                        </label>
-
-                        <label>
-                          WhatsApp number
-                          <div className="phone-input-row">
-                            <select
-                              className="country-select"
-                              aria-label="Phone country"
-                              value={editPhoneCountry}
-                              onChange={(event) =>
-                                setEditPhoneCountry(event.target.value)
-                              }
-                            >
-                              {countries.map((country) => (
-                                <option key={country.code} value={country.code}>
-                                  {country.name} (+{country.callingCode})
-                                </option>
-                              ))}
-                            </select>
-                            <input
-                              type="tel"
-                              inputMode="tel"
-                              name="whatsAppNumber"
-                              value={editForm.whatsAppNumber}
-                              onChange={handleEditChange}
-                              required
-                            />
-                          </div>
-                        </label>
-
-                        {editError && <p className="form-error">{editError}</p>}
-
-                        <button
-                          className="edit-course-button"
-                          type="button"
-                          onClick={() => saveEdit(notification._id)}
-                        >
-                          Save changes
-                        </button>
-
-                        <button
-                          className="toggle-alert-button"
-                          type="button"
-                          onClick={() => setEditingId(null)}
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    ) : (
-                      <>
-                        <p>
-                          <strong>Subject</strong>
-                          <span>{notification.subject}</span>
-                        </p>
-
-                        <p>
-                          <strong>Course code</strong>
-                          <span>{notification.courseCode}</span>
-                        </p>
-
-                        <p>
-                          <strong>CRN</strong>
-                          <span>{notification.crn}</span>
-                        </p>
-
-                        <p>
-                          <strong>WhatsApp Number</strong>
-                          <span>{notification.whatsAppNumber}</span>
-                        </p>
-
-                        <button
-                          className="edit-course-button"
-                          type="button"
-                          onClick={() => startEditing(notification)}
-                          disabled={isSubmitting}
-                        >
-                          Edit Course
-                        </button>
-                      </>
-                    )}
-
-                    <button
-                      className="toggle-alert-button"
-                      onClick={() =>
-                        toggleAlert(notification._id, notification.stopAlert)
-                      }
-                      disabled={isSubmitting}
-                    >
-                      {notification.stopAlert ? "Start Alert" : "Stop Alert"}
-                    </button>
-
-                    {toggledId === notification._id && (
-                      <p className="success-message">
-                        {notification.stopAlert
-                          ? "Alert stopped."
-                          : "Alert started."}
-                      </p>
-                    )}
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <div className="empty-state">
-                No course requests have been submitted yet.
-              </div>
-            )}
-
-            {showSharePopup && (
-              <div className="share-overlay" role="dialog" aria-modal="true">
-                <div className="share-popup">
-                  <button
-                    className="share-close"
-                    type="button"
-                    onClick={() => setShowSharePopup(false)}
-                    aria-label="Close popup"
-                  >
-                    ×
-                  </button>
-
-                  <p className="panel-kicker">Thank you</p>
-                  <h2>Help us spread the word</h2>
-                  <p>
-                    Your course request was submitted successfully. Share MUST
-                    Capacity Alerter with a friend and help support the project.
-                  </p>
-
-                  <div className="share-actions">
-                    <button
-                      className="share-button"
-                      type="button"
-                      onClick={handleShare}
-                    >
-                      Share website
-                    </button>
-                    <button
-                      className="share-later-button"
-                      type="button"
-                      onClick={() => setShowSharePopup(false)}
-                    >
-                      Maybe later
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-          </section>
         </div>
+
+        {showSharePopup && (
+          <div className="share-overlay" role="dialog" aria-modal="true">
+            <div className="share-popup">
+              <button
+                className="share-close"
+                type="button"
+                onClick={() => setShowSharePopup(false)}
+                aria-label="Close popup"
+              >
+                ×
+              </button>
+
+              <p className="panel-kicker">Thank you</p>
+              <h2>Help us spread the word</h2>
+              <p>
+                Your course request was submitted successfully. Share MUST
+                Capacity Alerter with a friend and help support the project.
+              </p>
+
+              <div className="share-actions">
+                <button
+                  className="share-button"
+                  type="button"
+                  onClick={handleShare}
+                >
+                  Share website
+                </button>
+                <button
+                  className="share-later-button"
+                  type="button"
+                  onClick={() => setShowSharePopup(false)}
+                >
+                  Maybe later
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
       <Footer />
     </main>
