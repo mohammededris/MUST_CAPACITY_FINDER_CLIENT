@@ -68,6 +68,7 @@ MUST Capacity Alerter watches closed courses on the MUST registration portal aro
 - Author: Mohammed Nasser
 - GitHub: https://github.com/mohammededris
 - LinkedIn: https://www.linkedin.com/in/mohammed-nasser-4752bb24b/
+- Ko-fi: https://ko-fi.com/mohammededris
 `;
 
 await mkdir(outputDirectory, { recursive: true });
