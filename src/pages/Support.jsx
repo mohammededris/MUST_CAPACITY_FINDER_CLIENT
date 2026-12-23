@@ -2,6 +2,7 @@ import "./Support.css";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { useState } from "react";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 const donationLinks = [
   {
@@ -16,6 +17,13 @@ const donationLinks = [
 
 export default function Support() {
   const [shareMessage, setShareMessage] = useState("");
+
+  usePageMeta({
+    title: "Support Us | MUST Capacity Alerter",
+    description:
+      "Support MUST Capacity Alerter to help keep 24/7 course seat monitoring free and reliable for MUST students.",
+    path: "/support",
+  });
 
   const handleShare = async () => {
     const shareData = {
@@ -51,10 +59,10 @@ export default function Support() {
   };
 
   return (
-    <main className="support-page">
+    <div className="support-page">
       <Navbar />
 
-      <section className="support-content">
+      <main className="support-content">
         <p className="panel-kicker">Keep it running</p>
         <h1>Support us</h1>
         <p className="support-description">
@@ -70,7 +78,7 @@ export default function Support() {
                 href={link.url}
                 key={link.name}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 {link.name}
                 <span aria-hidden="true">↗</span>
@@ -93,9 +101,9 @@ export default function Support() {
           </button>
           {shareMessage && <p className="support-note">{shareMessage}</p>}
         </div>
-      </section>
+      </main>
 
       <Footer />
-    </main>
+    </div>
   );
 }

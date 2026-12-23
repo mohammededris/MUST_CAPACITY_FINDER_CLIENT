@@ -3,6 +3,7 @@ import { SignInButton, SignUpButton, Show } from "@clerk/react";
 import { useNavigate } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 const STEPS = [
   {
@@ -25,8 +26,38 @@ const STEPS = [
   },
 ];
 
+const FAQS = [
+  {
+    question: "What is MUST Capacity Alerter?",
+    answer:
+      "MUST Capacity Alerter is a free web tool by AnyLabs that monitors closed courses at Misr University for Science and Technology (MUST) 24/7 and sends an instant WhatsApp alert when a seat opens.",
+  },
+  {
+    question: "Is MUST Capacity Alerter free for students?",
+    answer:
+      "Yes. Creating an account, submitting a course alert, and receiving WhatsApp notifications are completely free for students.",
+  },
+  {
+    question: "Which details do I need to track a course?",
+    answer:
+      "You need the course Subject Code (for example, CSE3), Course Number (for example, 03), CRN from the MUST course listing, and your WhatsApp number with its country code.",
+  },
+  {
+    question: "How many courses can I monitor at once?",
+    answer:
+      "Each account can monitor one course at a time by default. If you need to track more courses, you can request a limit increase via WhatsApp from your alerts dashboard.",
+  },
+];
+
 export default function Landing() {
   const navigate = useNavigate();
+
+  usePageMeta({
+    title: "MUST Capacity Alerter | Instant Seat Alerts for MUST Courses",
+    description:
+      "Free 24/7 course seat monitoring for MUST students. Track closed courses by Subject Code, Course Number, and CRN, and get instant WhatsApp alerts when a seat opens.",
+    path: "/",
+  });
 
   return (
     <div className="landing-page">
@@ -117,6 +148,22 @@ export default function Landing() {
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
                 {step.note && <p className="step-note">* {step.note}</p>}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="faq-section" aria-labelledby="faq-title">
+          <div className="section-heading">
+            <span className="section-eyebrow">FAQ</span>
+            <h2 id="faq-title">Common questions.</h2>
+          </div>
+
+          <div className="faq-grid">
+            {FAQS.map((item) => (
+              <article className="faq-card" key={item.question}>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
               </article>
             ))}
           </div>

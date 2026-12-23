@@ -386,6 +386,43 @@
   font-weight: 600;
 }
 
+/* FAQ section */
+.faq-section {
+  padding: 56px 0 88px;
+  border-top: 1px solid var(--al-border);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.faq-card {
+  padding: 26px 28px;
+  border: 1px solid var(--al-border);
+  border-radius: 20px;
+  background: var(--al-surface);
+  box-shadow: 0 8px 24px rgba(13, 25, 43, 0.04);
+}
+
+.faq-card h3 {
+  margin: 0;
+  color: var(--al-navy);
+  font-family: var(--al-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.faq-card p {
+  margin: 10px 0 0;
+  color: var(--al-muted);
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
 /* Bottom CTA banner */
 .cta-section {
   padding: 0 0 88px;
@@ -456,7 +493,8 @@
     padding-top: 48px;
   }
 
-  .steps-grid {
+  .steps-grid,
+  .faq-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -501,11 +539,13 @@
     padding: 14px;
   }
 
-  .steps-section {
+  .steps-section,
+  .faq-section {
     padding: 40px 0 56px;
   }
 
-  .step-card {
+  .step-card,
+  .faq-card {
     padding: 22px;
   }
 

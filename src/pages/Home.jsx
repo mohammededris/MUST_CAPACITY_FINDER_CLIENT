@@ -8,6 +8,7 @@ import {
 } from "libphonenumber-js";
 import "./Home.css";
 import { Footer } from "../components/Footer";
+import { usePageMeta } from "../hooks/usePageMeta";
 
 const countryDisplayNames = new Intl.DisplayNames(["en"], {
   type: "region",
@@ -113,6 +114,14 @@ function SearchableSelect({
 export default function Home() {
   const { user } = useUser();
   const { getToken } = useAuth();
+
+  usePageMeta({
+    title: "Your Alerts | MUST Capacity Alerter",
+    description:
+      "Manage your MUST course capacity requests and WhatsApp seat alerts.",
+    path: "/home",
+    robots: "noindex, nofollow",
+  });
 
   const activityRef = useRef(null);
   const serviceNoticeRef = useRef(null);

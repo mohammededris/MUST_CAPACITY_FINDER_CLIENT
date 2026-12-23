@@ -8,33 +8,139 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0D192B" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <title>MUST Capacity Alerter | Instant Seat Alerts for MUST Courses</title>
     <meta
       name="description"
-      content="Track closed MUST courses and receive WhatsApp notifications when seats become available."
+      content="Free 24/7 course seat monitoring for MUST students. Track closed courses by Subject Code, Course Number, and CRN, and get instant WhatsApp alerts when a seat opens."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://example.com/" />
-
-    <meta name="keywords" content="MUST, Capacity, Alerter, Course, Requests" />
     <meta name="author" content="Mohammed Nasser" />
-    <meta property="og:title" content="MUST Capacity Alerter" />
+    <meta name="application-name" content="MUST Capacity Alerter" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MUST Capacity Alerter" />
+    <meta property="og:url" content="https://example.com/" />
+    <meta
+      property="og:title"
+      content="MUST Capacity Alerter | Instant Seat Alerts for MUST Courses"
+    />
     <meta
       property="og:description"
-      content="Monitor closed courses and receive WhatsApp notifications when seats become available."
+      content="Free 24/7 course seat monitoring for MUST students. Get instant WhatsApp alerts the moment a closed course seat opens."
     />
-    <meta property="og:image" content="/MUSTCapacityAlerter.png" />
-    <meta property="og:image:alt" content="MUST Capacity Alerter" />
+    <meta property="og:image" content="https://example.com/MUSTCapacityAlerter.png" />
+    <meta property="og:image:alt" content="MUST Capacity Alerter preview card" />
+    <meta property="og:locale" content="en_US" />
 
-    <title>MUST Alerter | Track Course Capacity Requests</title>
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="MUST Capacity Alerter | Instant Seat Alerts for MUST Courses"
+    />
+    <meta
+      name="twitter:description"
+      content="Free 24/7 course seat monitoring for MUST students. Get instant WhatsApp alerts the moment a closed course seat opens."
+    />
+    <meta name="twitter:image" content="https://example.com/MUSTCapacityAlerter.png" />
+    <meta name="twitter:image:alt" content="MUST Capacity Alerter preview card" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://example.com/#organization",
+            "name": "AnyLabs",
+            "url": "https://example.com/",
+            "founder": {
+              "@type": "Person",
+              "name": "Mohammed Nasser",
+              "sameAs": [
+                "https://github.com/mohammededris",
+                "https://www.linkedin.com/in/mohammed-nasser-4752bb24b/"
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://example.com/#website",
+            "name": "MUST Capacity Alerter",
+            "url": "https://example.com/",
+            "description": "Free 24/7 course seat monitoring and instant WhatsApp alerts for Misr University for Science and Technology (MUST) students.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://example.com/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://example.com/#webapp",
+            "name": "MUST Capacity Alerter",
+            "url": "https://example.com/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "browserRequirements": "Requires JavaScript",
+            "description": "MUST Capacity Alerter monitors closed courses at Misr University for Science and Technology (MUST) 24/7 and sends instant WhatsApp alerts when a seat opens.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EGP"
+            },
+            "audience": {
+              "@type": "EducationalAudience",
+              "educationalRole": "student"
+            },
+            "publisher": {
+              "@id": "https://example.com/#organization"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:720px;margin:48px auto;padding:0 24px;font-family:Inter,system-ui,sans-serif;color:#0d192b;line-height:1.6;">
+        <h1>Never miss an open seat at MUST.</h1>
+        <p>
+          MUST Capacity Alerter by AnyLabs is a free tool for Misr University
+          for Science and Technology (MUST) students. We monitor closed courses
+          24/7 and send an instant WhatsApp alert the moment a seat opens.
+        </p>
+        <h2>How it works</h2>
+        <ol>
+          <li><strong>Sign up:</strong> Create an account in seconds.</li>
+          <li>
+            <strong>Submit a request:</strong> Enter the Subject Code (e.g.,
+            CSE3), Course Number (e.g., 03), CRN, and your WhatsApp number. Each
+            user can monitor one course at a time by default.
+          </li>
+          <li>
+            <strong>Get notified:</strong> We check the portal around the clock
+            and message you on WhatsApp as soon as a seat opens.
+          </li>
+        </ol>
+        <p>
+          <a href="/support">Support MUST Capacity Alerter</a> · Please enable
+          JavaScript to sign in and manage your course alerts.
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
