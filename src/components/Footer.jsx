@@ -1,11 +1,16 @@
 import { Link } from "react-router-dom";
 
 import "./Footer.css";
+import { AnyLabsLogo } from "./AnyLabsLogo";
 
 export function Footer() {
   return (
     <>
       <div className="footer-container">
+        <div className="footer-brand">
+          <AnyLabsLogo size={96} />
+        </div>
+
         <div className="footer-social">
           <Link to="https://github.com/mohammededris" target="_blank">
             GitHub
@@ -18,12 +23,12 @@ export function Footer() {
           </Link>
         </div>
 
-        <div>
+        <div className="footer-author">
           <p>developed by Mohammed Nasser</p>
         </div>
 
         <div className="footer-copyright">
-          <p>© 2026 MUST Capacity Alerter. All rights reserved.</p>
+          <p>© 2026 MUST Capacity Alerter · AnyLabs. All rights reserved.</p>
         </div>
       </div>
     </>

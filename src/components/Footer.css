@@ -65,9 +65,27 @@
 }
 
 .footer-container {
-  min-height: 150px;
-  padding: 32px 24px;
+  min-height: 0;
+  padding: 20px 24px 18px;
   background: #eee9df;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.footer-author {
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+}
+
+.footer-author p {
+  margin: 0;
 }
 
 .footer-links {
@@ -76,7 +94,7 @@
 
 .footer-social {
   gap: 28px;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
 }
 
 .footer-social a {

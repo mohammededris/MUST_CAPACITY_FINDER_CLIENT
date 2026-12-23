@@ -99,6 +99,34 @@ nav {
   background: rgba(245, 241, 232, 0.92);
 }
 
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-brand-divider {
+  width: 1px;
+  height: 26px;
+  background: var(--line);
+}
+
+.anylabs-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1;
+}
+
+.anylabs-logo-mark {
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .nav-logo {
   font-family: var(--serif);
   font-size: 1.08rem;
@@ -137,9 +165,18 @@ nav {
     padding: 0 16px;
   }
 
+  .nav-brand {
+    gap: 8px;
+  }
+
+  .nav-brand-divider {
+    height: 20px;
+  }
+
   .nav-logo {
-    max-width: 152px;
-    font-size: 0.95rem;
+    max-width: 138px;
+    font-size: 0.88rem;
+    line-height: 1.15;
   }
 
   .nav-links {
