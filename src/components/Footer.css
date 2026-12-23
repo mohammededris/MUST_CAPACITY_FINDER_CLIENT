@@ -3,33 +3,33 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 112px;
-  padding: 24px;
-  border-top: 1px solid var(--line);
+  padding: 36px 24px 32px;
+  border-top: 1px solid rgba(13, 25, 43, 0.08);
   background: var(--page);
   color: var(--muted);
-  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-family: var(--sans);
 }
 
-.footer-links {
-  width: 250px;
-  height: 250px;
+.footer-brand {
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 34px;
+  overflow: hidden;
+  margin-bottom: 12px;
 }
 
 .footer-social {
   display: flex;
   align-items: center;
   gap: 24px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .footer-social a {
   color: var(--ink);
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 600;
   text-decoration: none;
   transition:
     color 160ms ease,
@@ -43,72 +43,29 @@
   outline: none;
 }
 
-.footer-copyright {
+.footer-author {
+  margin-bottom: 6px;
   color: var(--muted);
-  font-size: 0.75rem;
-  text-align: center;
+  font-size: 0.8rem;
 }
 
+.footer-author p,
 .footer-copyright p {
   margin: 0;
 }
 
+.footer-copyright {
+  color: #7c8ca1;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
 @media (max-width: 600px) {
   .footer-container {
-    min-height: 100px;
-    padding: 20px 16px;
+    padding: 28px 16px 24px;
   }
 
   .footer-social {
     gap: 20px;
   }
-}
-
-.footer-container {
-  min-height: 0;
-  padding: 20px 24px 18px;
-  background: #eee9df;
-}
-
-.footer-brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 34px;
-  overflow: hidden;
-  margin-bottom: 12px;
-}
-
-.footer-author {
-  margin-bottom: 6px;
-  font-size: 0.78rem;
-}
-
-.footer-author p {
-  margin: 0;
-}
-
-.footer-links {
-  display: none;
-}
-
-.footer-social {
-  gap: 28px;
-  margin-bottom: 10px;
-}
-
-.footer-social a {
-  color: var(--ink);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.footer-social a:hover,
-.footer-social a:focus-visible {
-  color: var(--accent-dark);
-}
-
-.footer-copyright {
-  font-size: 0.7rem;
 }

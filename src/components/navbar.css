@@ -1,34 +1,70 @@
 nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 72px;
-  padding: 0 max(24px, calc((100vw - 1500px) / 2));
-  border-bottom: 1px solid var(--line);
-  background: var(--page);
+  min-height: 76px;
+  padding: 0 max(24px, calc((100vw - 1160px) / 2));
+  border-bottom: 1px solid rgba(13, 25, 43, 0.08);
+  background: rgba(244, 246, 249, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   color: var(--ink);
-  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-family: var(--sans);
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-brand-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(13, 25, 43, 0.14);
+}
+
+.anylabs-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1;
+}
+
+.anylabs-logo-mark {
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .nav-logo {
   color: var(--ink);
+  font-family: var(--display);
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.025em;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: clamp(16px, 2.2vw, 32px);
 }
 
 .nav-links a {
   position: relative;
   padding: 8px 0;
-  color: var(--muted);
+  color: #42546c;
+  font-family: var(--sans);
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   text-decoration: none;
   transition: color 160ms ease;
 }
@@ -39,7 +75,7 @@ nav {
   bottom: 0;
   left: 0;
   height: 2px;
-  border-radius: 2px;
+  border-radius: 999px;
   background: var(--accent);
   content: "";
   transform: scaleX(0);
@@ -49,7 +85,7 @@ nav {
 
 .nav-links a:hover,
 .nav-links a:focus-visible {
-  color: var(--accent-dark);
+  color: var(--ink);
   outline: none;
 }
 
@@ -68,123 +104,45 @@ nav {
 .nav-links .cl-userButtonTrigger {
   width: 34px;
   height: 34px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(13, 25, 43, 0.18);
   border-radius: 50%;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   nav {
-    min-height: 64px;
-    padding: 0 16px;
-  }
-
-  .nav-logo {
-    max-width: 170px;
-    font-size: 0.9rem;
-  }
-
-  .nav-links {
-    gap: 12px;
-  }
-
-  .nav-links a {
-    font-size: 0.82rem;
-  }
-}
-
-/* Editorial navigation treatment. */
-nav {
-  min-height: 78px;
-  padding: 0 max(24px, calc((100vw - 1500px) / 2));
-  background: rgba(245, 241, 232, 0.92);
-}
-
-.nav-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--ink);
-  text-decoration: none;
-  flex-shrink: 0;
-}
-
-.nav-brand-divider {
-  width: 1px;
-  height: 26px;
-  background: var(--line);
-}
-
-.anylabs-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  line-height: 1;
-}
-
-.anylabs-logo-mark {
-  display: block;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.nav-logo {
-  font-family: var(--serif);
-  font-size: 1.08rem;
-  letter-spacing: -0.03em;
-}
-
-.nav-links {
-  gap: clamp(14px, 2.2vw, 34px);
-}
-
-.nav-links a {
-  color: var(--ink);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.nav-links a::after {
-  height: 2px;
-  border-radius: 0;
-  background: var(--accent);
-}
-
-.nav-links a:hover,
-.nav-links a:focus-visible {
-  color: var(--accent-dark);
-}
-
-.nav-links .cl-userButtonTrigger {
-  border-color: var(--ink);
-}
-
-@media (max-width: 600px) {
-  nav {
-    min-height: 68px;
-    padding: 0 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+    min-height: 0;
+    padding: 12px 16px;
   }
 
   .nav-brand {
-    gap: 8px;
+    max-width: 100%;
+    gap: 10px;
+    flex-shrink: 1;
+    min-width: 0;
   }
 
   .nav-brand-divider {
-    height: 20px;
+    height: 18px;
   }
 
   .nav-logo {
-    max-width: 138px;
-    font-size: 0.88rem;
-    line-height: 1.15;
+    max-width: none;
+    font-size: 0.9rem;
+    white-space: nowrap;
   }
 
   .nav-links {
-    gap: 11px;
+    width: 100%;
+    justify-content: center;
+    gap: 20px;
   }
 
   .nav-links a {
-    font-size: 0.64rem;
-    letter-spacing: 0.04em;
+    padding: 4px 0;
+    font-size: 0.82rem;
+    white-space: nowrap;
   }
 }

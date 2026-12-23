@@ -5,33 +5,30 @@
 }
 
 body {
-  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: #f4f6f9;
+  color: #0d192b;
+  font-family: "Inter", "Segoe UI", sans-serif;
 }
 
 ::selection {
-  background-color: #ff0099; /* The highlight background color */
-  color: #ffffff; /* The text color when highlighted */
+  background-color: #28b4f5;
+  color: #0d192b;
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 
-/* Track */
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #edf0f5;
 }
 
-/* Handle */
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #c2cbd8;
+  border: 3px solid #edf0f5;
+  border-radius: 999px;
 }
 
-/* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
-
-* {
-  box-sizing: border-box;
+  background: #28b4f5;
 }

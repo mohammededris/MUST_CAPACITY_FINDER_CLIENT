@@ -4,9 +4,11 @@ import { Show, UserButton } from "@clerk/react";
 import { Link } from "react-router-dom";
 import { AnyLabsLogo } from "./AnyLabsLogo";
 
-export function Navbar() {
+export function Navbar({ variant = "" }) {
+  const navClass = variant === "landing" ? "nav-landing" : undefined;
+
   return (
-    <nav>
+    <nav className={navClass}>
       <Link to="/" className="nav-brand" aria-label="AnyLabs — MUST Capacity Alerter">
         <AnyLabsLogo size={68} className="nav-anylabs" />
         <span className="nav-brand-divider" aria-hidden="true" />

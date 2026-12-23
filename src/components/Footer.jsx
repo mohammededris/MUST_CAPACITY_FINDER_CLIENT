@@ -3,10 +3,15 @@ import { Link } from "react-router-dom";
 import "./Footer.css";
 import { AnyLabsLogo } from "./AnyLabsLogo";
 
-export function Footer() {
+export function Footer({ variant = "" }) {
+  const footerClass =
+    variant === "landing"
+      ? "footer-container footer-landing"
+      : "footer-container";
+
   return (
     <>
-      <div className="footer-container">
+      <div className={footerClass}>
         <div className="footer-brand">
           <AnyLabsLogo size={96} />
         </div>
