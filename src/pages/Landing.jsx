@@ -9,20 +9,20 @@ const STEPS = [
   {
     number: "01",
     title: "Sign up",
-    description: "Create an account in seconds to get started.",
+    description: "Create a free account in seconds to get started.",
   },
   {
     number: "02",
     title: "Submit a request",
     description:
-      "Enter the Subject Code (e.g., CSE3) and Course Number (e.g., 03) you need.",
-    note: "Each user can monitor one course at a time.",
+      "Pick your Subject Code (e.g., CSE3), Course Number (e.g., 03), and CRN from the MUST listing.",
+    note: "One course monitored per account by default.",
   },
   {
     number: "03",
     title: "Get notified",
     description:
-      "We check the system 24/7. When a seat opens, you'll get an instant WhatsApp message.",
+      "We check the portal 24/7. The moment a seat opens, we send an instant WhatsApp alert.",
   },
 ];
 
@@ -109,15 +109,12 @@ export default function Landing() {
       <main className="landing-main">
         <section className="hero-section">
           <div className="hero-copy">
-            <h1>
-              Never miss an <span className="accent-text">open seat</span> at
-              MUST.
-            </h1>
+            <h1>Never miss an open seat at MUST.</h1>
 
             <p className="hero-subtitle">
-              Finding a seat in a closed course shouldn&apos;t be a struggle. We
-              monitor the portal around the clock and send you an instant
-              WhatsApp alert the moment a spot opens.
+              Finding a seat in a closed course shouldn&apos;t mean refreshing
+              the portal all day. We watch your section around the clock and
+              send an instant WhatsApp alert when a spot opens.
             </p>
 
             <Show when="signed-out">
@@ -142,7 +139,7 @@ export default function Landing() {
                   className="btn-primary"
                   onClick={() => navigate("/home")}
                 >
-                  Go to your alerts
+                  Open your alerts
                 </button>
               </div>
             </Show>
@@ -155,19 +152,37 @@ export default function Landing() {
                   <span className="preview-status-dot" />
                   Monitoring active
                 </span>
-                <span className="preview-tag">AnyLabs</span>
+                <span className="preview-crn">CRN 12345</span>
               </div>
 
               <div className="preview-course">
-                <div className="preview-course-code">CSE3 03</div>
-                <div className="preview-course-label">
-                  Tracked course request
+                <div className="preview-course-top">
+                  <span className="preview-course-code">CSE3 03</span>
+                  <span className="preview-pill">Checking 24/7</span>
                 </div>
-                <div className="preview-pill">Checking 24/7</div>
+                <div className="preview-course-label">
+                  Tracked course section on the MUST portal
+                </div>
               </div>
 
               <div className="preview-toast">
-                <div className="preview-toast-icon">✓</div>
+                <div className="preview-toast-icon">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
                 <div className="preview-toast-body">
                   <strong>Seat opened — WhatsApp sent</strong>
                   <span>CSE3 03 has an available seat. Register now.</span>
@@ -180,7 +195,7 @@ export default function Landing() {
 
         <section className="steps-section" aria-labelledby="how-it-works-title">
           <div className="section-heading">
-            <span className="section-eyebrow">How it works</span>
+            <p className="section-label">How it works</p>
             <h2 id="how-it-works-title">Three simple steps.</h2>
           </div>
 
@@ -190,15 +205,18 @@ export default function Landing() {
                 <span className="step-number">{step.number}</span>
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
-                {step.note && <p className="step-note">* {step.note}</p>}
+                {step.note && <p className="step-note">{step.note}</p>}
               </article>
             ))}
           </div>
         </section>
 
-        <section className="fields-section" aria-labelledby="required-fields-title">
+        <section
+          className="fields-section"
+          aria-labelledby="required-fields-title"
+        >
           <div className="section-heading">
-            <span className="section-eyebrow">Quick reference</span>
+            <p className="section-label">Quick reference</p>
             <h2 id="required-fields-title">What you need to track a course.</h2>
           </div>
 
@@ -230,16 +248,40 @@ export default function Landing() {
 
         <section className="faq-section" aria-labelledby="faq-title">
           <div className="section-heading">
-            <span className="section-eyebrow">FAQ</span>
+            <p className="section-label">FAQ</p>
             <h2 id="faq-title">Common questions.</h2>
           </div>
 
-          <div className="faq-grid">
-            {FAQS.map((item) => (
-              <article className="faq-card" key={item.question}>
-                <h3>{item.question}</h3>
-                <p>{item.answer}</p>
-              </article>
+          <div className="faq-list">
+            {FAQS.map((item, idx) => (
+              <details
+                className="faq-item"
+                key={item.question}
+                open={idx === 0}
+              >
+                <summary className="faq-question">
+                  <span>{item.question}</span>
+                  <svg
+                    className="faq-chevron"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 7.5L10 12.5L15 7.5"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </summary>
+                <div className="faq-answer">
+                  <p>{item.answer}</p>
+                </div>
+              </details>
             ))}
           </div>
         </section>
@@ -247,10 +289,10 @@ export default function Landing() {
         <section className="cta-section">
           <div className="cta-card">
             <Show when="signed-out">
-              <h2>Ready to get started?</h2>
+              <h2>Ready to track your course?</h2>
               <p>
-                Set up your course alert in under a minute and let us do the
-                checking for you.
+                Set up your alert in under a minute and let us watch the portal
+                for you.
               </p>
               <div className="cta-actions">
                 <SignUpButton forceRedirectUrl="/home">
@@ -267,9 +309,10 @@ export default function Landing() {
             </Show>
 
             <Show when="signed-in">
-              <h2>What are you doing here?</h2>
+              <h2>Ready to check your alerts?</h2>
               <p>
-                Head straight to your dashboard to manage your course alert.
+                Head straight to your dashboard to manage or edit your course
+                request.
               </p>
               <div className="cta-actions">
                 <button

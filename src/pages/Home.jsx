@@ -952,7 +952,6 @@ export default function Home() {
               rel="noreferrer"
             >
               Increase limit
-              <span aria-hidden="true">→</span>
             </a>
           </div>
         </header>
@@ -1146,14 +1145,14 @@ export default function Home() {
                           </div>
                           <div className="course-meta">
                             <span>
-                              CRN <strong>{notification.crn}</strong>
+                              CRN <strong className="mono-val">{notification.crn}</strong>
                             </span>
                             <span className="meta-sep" aria-hidden="true">
-                              ·
+                              |
                             </span>
                             <span>
                               WhatsApp{" "}
-                              <strong>{notification.whatsAppNumber}</strong>
+                              <strong className="mono-val">{notification.whatsAppNumber}</strong>
                             </span>
                           </div>
                         </div>

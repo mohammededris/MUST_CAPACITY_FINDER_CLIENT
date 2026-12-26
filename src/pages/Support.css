@@ -1,8 +1,6 @@
 .support-page {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 86% 10%, rgba(40, 180, 245, 0.1), transparent 34%),
-    var(--page);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--sans);
 }
@@ -11,34 +9,32 @@
   width: min(720px, calc(100% - 48px));
   min-height: 64vh;
   margin: 0 auto;
-  padding: clamp(64px, 10vw, 112px) 0 clamp(64px, 8vw, 96px);
+  padding: clamp(56px, 9vw, 96px) 0 clamp(64px, 8vw, 96px);
 }
 
 .support-content .panel-kicker {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   color: var(--accent-dark);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .support-content h1 {
   margin: 0;
   color: var(--ink);
   font-family: var(--display);
-  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
   font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
+  line-height: 1.1;
+  letter-spacing: -1px;
 }
 
 .support-description {
   max-width: 520px;
-  margin: 20px 0 40px;
+  margin: 16px 0 36px;
   color: var(--muted);
-  font-size: clamp(1rem, 1.4vw, 1.1rem);
-  line-height: 1.65;
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.62;
 }
 
 .donation-links {
@@ -52,9 +48,9 @@
   align-items: center;
   justify-content: space-between;
   min-height: 64px;
-  padding: 0 22px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  padding: 0 24px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-xl);
   background: var(--white);
   color: var(--ink);
   font-family: var(--display);
@@ -64,23 +60,20 @@
   text-decoration: none;
   box-shadow: var(--shadow-sm);
   transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .donation-link:hover,
 .donation-link:focus-visible {
-  transform: translateY(-2px);
-  border-color: rgba(40, 180, 245, 0.55);
-  box-shadow: 0 14px 30px rgba(13, 25, 43, 0.08);
-  outline: none;
+  border-color: var(--accent-dark);
+  box-shadow: 0 12px 28px rgba(13, 25, 43, 0.08);
 }
 
 .donation-link span {
   color: var(--accent-dark);
   font-family: var(--sans);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 }
 
 .support-note {
@@ -102,32 +95,34 @@
   min-height: 48px;
   padding: 0 24px;
   border: 1px solid var(--ink);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--ink);
   color: var(--white);
   cursor: pointer;
   font-family: var(--sans);
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   box-shadow: 0 10px 24px rgba(13, 25, 43, 0.14);
   transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease;
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .share-support-button:hover,
 .share-support-button:focus-visible {
-  transform: translateY(-2px);
-  border-color: var(--accent-dark);
-  background: var(--accent-dark);
-  outline: none;
+  border-color: var(--ink-soft);
+  background: var(--ink-soft);
 }
 
 @media (max-width: 600px) {
   .support-content {
     width: calc(100% - 32px);
-    padding: 48px 0 64px;
+    padding: 44px 0 64px;
+  }
+
+  .support-content h1 {
+    font-size: 2rem;
+    letter-spacing: -0.6px;
   }
 
   .share-support-button {

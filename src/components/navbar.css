@@ -7,8 +7,8 @@ nav {
   justify-content: space-between;
   min-height: 76px;
   padding: 0 max(24px, calc((100vw - 1160px) / 2));
-  border-bottom: 1px solid rgba(13, 25, 43, 0.08);
-  background: rgba(244, 246, 249, 0.86);
+  border-bottom: 1px solid var(--outline);
+  background: rgba(244, 246, 249, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   color: var(--ink);
@@ -22,12 +22,13 @@ nav {
   color: var(--ink);
   text-decoration: none;
   flex-shrink: 0;
+  border-radius: var(--radius-sm);
 }
 
 .nav-brand-divider {
   width: 1px;
   height: 22px;
-  background: rgba(13, 25, 43, 0.14);
+  background: var(--outline);
 }
 
 .anylabs-logo {
@@ -48,7 +49,7 @@ nav {
   font-family: var(--display);
   font-size: 1rem;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .nav-links {
@@ -60,13 +61,13 @@ nav {
 .nav-links a {
   position: relative;
   padding: 8px 0;
-  color: #42546c;
+  color: var(--muted);
   font-family: var(--sans);
-  font-size: 0.86rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
-  transition: color 160ms ease;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .nav-links a::after {
@@ -75,24 +76,28 @@ nav {
   bottom: 0;
   left: 0;
   height: 2px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--accent);
   content: "";
   transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 160ms ease;
+  transform-origin: center;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .nav-links a:hover,
-.nav-links a:focus-visible {
+.nav-links a:focus-visible,
+.nav-links a.active {
   color: var(--ink);
-  outline: none;
 }
 
 .nav-links a:hover::after,
-.nav-links a:focus-visible::after {
+.nav-links a:focus-visible::after,
+.nav-links a.active::after {
   transform: scaleX(1);
-  transform-origin: left;
+}
+
+.nav-links a.active::after {
+  background: var(--accent-dark);
 }
 
 .nav-links .cl-userButtonBox {
@@ -104,7 +109,7 @@ nav {
 .nav-links .cl-userButtonTrigger {
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(13, 25, 43, 0.18);
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
 }
 
