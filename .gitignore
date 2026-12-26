@@ -2,6 +2,7 @@
 node_modules/
 .agents/
 .claude/
+audit-reports/
 skills-lock.json
 eslint.config.js
 

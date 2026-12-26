@@ -1,4 +1,5 @@
 import "./Footer.css";
+import { Link } from "react-router-dom";
 import { AnyLabsLogo } from "./AnyLabsLogo";
 
 export function Footer({ variant = "" }) {
@@ -14,6 +15,9 @@ export function Footer({ variant = "" }) {
       </div>
 
       <div className="footer-social">
+        <Link to="/support">Support</Link>
+        <Link to="/privacy">Privacy &amp; Terms</Link>
+        <a href="mailto:mohammededris@anylabs.dev">Contact</a>
         <a
           href="https://github.com/mohammededris"
           target="_blank"
@@ -32,6 +36,13 @@ export function Footer({ variant = "" }) {
 
       <div className="footer-author">
         <p>developed by Mohammed Nasser</p>
+      </div>
+
+      <div className="footer-disclaimer">
+        <p>
+          Independent student tool — not affiliated with Misr University for
+          Science and Technology (MUST).
+        </p>
       </div>
 
       <div className="footer-copyright">

@@ -21,6 +21,8 @@
 
 .footer-social {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 24px;
   margin-bottom: 12px;
@@ -49,7 +51,15 @@
   font-size: 0.8rem;
 }
 
+.footer-disclaimer {
+  margin-bottom: 6px;
+  color: #7c8ca1;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
 .footer-author p,
+.footer-disclaimer p,
 .footer-copyright p {
   margin: 0;
 }

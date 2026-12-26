@@ -40,6 +40,9 @@
       content="Free 24/7 course seat monitoring for MUST students. Get instant WhatsApp alerts the moment a closed course seat opens."
     />
     <meta property="og:image" content="https://example.com/MUSTCapacityAlerter.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="614" />
     <meta property="og:image:alt" content="MUST Capacity Alerter preview card" />
     <meta property="og:locale" content="en_US" />
 
@@ -66,6 +69,17 @@
             "@id": "https://example.com/#organization",
             "name": "AnyLabs",
             "url": "https://example.com/",
+            "logo": "https://example.com/AnyLabs_logo.png",
+            "description": "Independent student-built software tools by Mohammed Nasser for Misr University for Science and Technology (MUST) students in 6th of October City, Giza, Egypt.",
+            "sameAs": [
+              "https://github.com/mohammededris",
+              "https://www.linkedin.com/in/mohammed-nasser-4752bb24b/"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "email": "mohammededris@anylabs.dev"
+            },
             "founder": {
               "@type": "Person",
               "name": "Mohammed Nasser",
@@ -107,6 +121,103 @@
             "publisher": {
               "@id": "https://example.com/#organization"
             }
+          },
+          {
+            "@type": "HowTo",
+            "@id": "https://example.com/#howto",
+            "name": "How to get instant MUST course seat alerts",
+            "description": "Track closed courses at Misr University for Science and Technology (MUST) and receive instant WhatsApp notifications when a seat opens.",
+            "totalTime": "PT1M",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Sign up",
+                "text": "Create a free account in seconds to get started."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Submit a request",
+                "text": "Enter the Subject Code (e.g., CSE3), Course Number (e.g., 03), CRN from the MUST course listing, and your WhatsApp number with country code. Each account can monitor one course at a time by default."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Get notified",
+                "text": "We check the portal 24/7. When a seat opens, you receive an instant WhatsApp message."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://example.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is MUST Capacity Alerter?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "MUST Capacity Alerter is a free web tool by AnyLabs that monitors closed courses at Misr University for Science and Technology (MUST) 24/7 and sends an instant WhatsApp alert when a seat opens."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is MUST Capacity Alerter free for students?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Creating an account, submitting a course alert, and receiving WhatsApp notifications are completely free for students."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which details do I need to track a course?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You need the course Subject Code (for example, CSE3), Course Number (for example, 03), CRN from the MUST course listing, and your WhatsApp number with its country code."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many courses can I monitor at once?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each account can monitor one course at a time by default. If you need to track more courses, you can request a limit increase via WhatsApp from your alerts dashboard."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I find my course CRN at MUST?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open the official MUST registration portal course listing and locate the closed section you want to join. The CRN is the unique numeric Course Reference Number listed beside that section's Subject Code and Course Number."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is MUST Capacity Alerter an official MUST service?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. It is an independent, student-built tool created by AnyLabs (Mohammed Nasser) for MUST students in 6th of October City, Giza, Egypt. Once alerted, always register directly through the official MUST portal."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I edit, pause, or stop my alert?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. From your alerts dashboard, you can edit your submitted course details, start or pause monitoring, and stop alerts at any time as soon as you secure a seat."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to my WhatsApp number and account data?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Authentication is handled securely by Clerk, and your WhatsApp number is used exclusively to send course seat alerts. We never sell or share your personal details with advertisers. See our Privacy Policy & Terms for details."
+                }
+              }
+            ]
           }
         ]
       }
@@ -135,8 +246,80 @@
             and message you on WhatsApp as soon as a seat opens.
           </li>
         </ol>
+        <h2>What you need to track a course</h2>
+        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;margin-bottom:24px;border-color:#cbd5e1;">
+          <thead>
+            <tr>
+              <th align="left">Field</th>
+              <th align="left">Example</th>
+              <th align="left">Where to find it</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Subject Code</strong></td><td><code>CSE3</code></td><td>Prefix shown next to the course name on the MUST course listing.</td></tr>
+            <tr><td><strong>Course Number</strong></td><td><code>03</code></td><td>Course number paired with the Subject Code for your course.</td></tr>
+            <tr><td><strong>CRN</strong></td><td><code>12345</code></td><td>Unique Course Reference Number identifying your exact section.</td></tr>
+            <tr><td><strong>WhatsApp Number</strong></td><td><code>+20 10XXXXXXXX</code></td><td>Active WhatsApp number including its country code.</td></tr>
+          </tbody>
+        </table>
+        <h2>Common questions</h2>
+        <h3>What is MUST Capacity Alerter?</h3>
         <p>
-          <a href="/support">Support MUST Capacity Alerter</a> · Please enable
+          MUST Capacity Alerter is a free web tool by AnyLabs that monitors
+          closed courses at Misr University for Science and Technology (MUST)
+          24/7 and sends an instant WhatsApp alert when a seat opens.
+        </p>
+        <h3>Is MUST Capacity Alerter free for students?</h3>
+        <p>
+          Yes. Creating an account, submitting a course alert, and receiving
+          WhatsApp notifications are completely free for students.
+        </p>
+        <h3>Which details do I need to track a course?</h3>
+        <p>
+          You need the course Subject Code (for example, CSE3), Course Number
+          (for example, 03), CRN from the MUST course listing, and your WhatsApp
+          number with its country code.
+        </p>
+        <h3>How many courses can I monitor at once?</h3>
+        <p>
+          Each account can monitor one course at a time by default. If you need
+          to track more courses, you can request a limit increase via WhatsApp
+          from your alerts dashboard.
+        </p>
+        <h3>How do I find my course CRN at MUST?</h3>
+        <p>
+          Open the official MUST registration portal course listing and locate
+          the closed section you want to join. The CRN is the unique numeric
+          Course Reference Number listed beside that section&rsquo;s Subject Code
+          and Course Number.
+        </p>
+        <h3>Is MUST Capacity Alerter an official MUST service?</h3>
+        <p>
+          No. It is an independent, student-built tool created by AnyLabs
+          (Mohammed Nasser) for MUST students in 6th of October City, Giza,
+          Egypt. Once alerted, always register directly through the official
+          MUST portal.
+        </p>
+        <h3>Can I edit, pause, or stop my alert?</h3>
+        <p>
+          Yes. From your alerts dashboard, you can edit your submitted course
+          details, start or pause monitoring, and stop alerts at any time as
+          soon as you secure a seat.
+        </p>
+        <h3>What happens to my WhatsApp number and account data?</h3>
+        <p>
+          Authentication is handled securely by Clerk, and your WhatsApp number
+          is used exclusively to send course seat alerts. We never sell or
+          share your personal details with advertisers. See our Privacy Policy
+          &amp; Terms for details.
+        </p>
+        <p>
+          <em>Independent student-built tool — not officially affiliated with
+          Misr University for Science and Technology (MUST).</em>
+        </p>
+        <p>
+          <a href="/support">Support MUST Capacity Alerter</a> ·
+          <a href="/privacy">Privacy Policy &amp; Terms</a> · Please enable
           JavaScript to sign in and manage your course alerts.
         </p>
       </main>

@@ -26,6 +26,29 @@ const STEPS = [
   },
 ];
 
+const REQUIRED_FIELDS = [
+  {
+    field: "Subject Code",
+    example: "CSE3",
+    where: "Prefix shown next to the course name on the MUST course listing.",
+  },
+  {
+    field: "Course Number",
+    example: "03",
+    where: "Course number paired with the Subject Code for your course.",
+  },
+  {
+    field: "CRN",
+    example: "12345",
+    where: "Unique Course Reference Number identifying your exact section.",
+  },
+  {
+    field: "WhatsApp Number",
+    example: "+20 10XXXXXXXX",
+    where: "Active WhatsApp number including its country code.",
+  },
+];
+
 const FAQS = [
   {
     question: "What is MUST Capacity Alerter?",
@@ -46,6 +69,26 @@ const FAQS = [
     question: "How many courses can I monitor at once?",
     answer:
       "Each account can monitor one course at a time by default. If you need to track more courses, you can request a limit increase via WhatsApp from your alerts dashboard.",
+  },
+  {
+    question: "How do I find my course CRN at MUST?",
+    answer:
+      "Open the official MUST registration portal course listing and locate the closed section you want to join. The CRN is the unique numeric Course Reference Number listed beside that section's Subject Code and Course Number.",
+  },
+  {
+    question: "Is MUST Capacity Alerter an official MUST service?",
+    answer:
+      "No. It is an independent, student-built tool created by AnyLabs (Mohammed Nasser) for MUST students in 6th of October City, Giza, Egypt. Once alerted, always register directly through the official MUST portal.",
+  },
+  {
+    question: "Can I edit, pause, or stop my alert?",
+    answer:
+      "Yes. From your alerts dashboard, you can edit your submitted course details, start or pause monitoring, and stop alerts at any time as soon as you secure a seat.",
+  },
+  {
+    question: "What happens to my WhatsApp number and account data?",
+    answer:
+      "Authentication is handled securely by Clerk, and your WhatsApp number is used exclusively to send course seat alerts. We never sell or share your personal details with advertisers. See our Privacy Policy & Terms for details.",
   },
 ];
 
@@ -150,6 +193,38 @@ export default function Landing() {
                 {step.note && <p className="step-note">* {step.note}</p>}
               </article>
             ))}
+          </div>
+        </section>
+
+        <section className="fields-section" aria-labelledby="required-fields-title">
+          <div className="section-heading">
+            <span className="section-eyebrow">Quick reference</span>
+            <h2 id="required-fields-title">What you need to track a course.</h2>
+          </div>
+
+          <div className="fields-table-wrap">
+            <table className="fields-table">
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Example</th>
+                  <th scope="col">Where to find it</th>
+                </tr>
+              </thead>
+              <tbody>
+                {REQUIRED_FIELDS.map((item) => (
+                  <tr key={item.field}>
+                    <td>
+                      <strong>{item.field}</strong>
+                    </td>
+                    <td>
+                      <code>{item.example}</code>
+                    </td>
+                    <td>{item.where}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
 

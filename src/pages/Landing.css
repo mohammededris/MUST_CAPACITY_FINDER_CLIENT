@@ -386,6 +386,69 @@
   font-weight: 600;
 }
 
+/* Required fields reference table */
+.fields-section {
+  padding: 56px 0 72px;
+  border-top: 1px solid var(--al-border);
+}
+
+.fields-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--al-border);
+  border-radius: 20px;
+  background: var(--al-surface);
+  box-shadow: 0 8px 24px rgba(13, 25, 43, 0.04);
+}
+
+.fields-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.94rem;
+}
+
+.fields-table th,
+.fields-table td {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--al-border);
+  vertical-align: middle;
+}
+
+.fields-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.fields-table th {
+  background: var(--al-cyan-tint);
+  color: var(--al-navy);
+  font-family: var(--al-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fields-table td {
+  color: var(--al-muted);
+  line-height: 1.5;
+}
+
+.fields-table td strong {
+  color: var(--al-navy);
+  font-weight: 700;
+}
+
+.fields-table code {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--al-cyan-tint);
+  color: var(--al-cyan-dark);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
 /* FAQ section */
 .faq-section {
   padding: 56px 0 88px;
